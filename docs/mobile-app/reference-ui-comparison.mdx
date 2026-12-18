@@ -1,0 +1,33 @@
+---
+id: reference-ui-comparison
+title: Reference UI Comparison
+sidebar_label: Reference UI Comparison
+---
+
+# Mobile App vs. Client PDF Reference UI (Pages 9–10)
+
+This page compares the implemented **Dashboard**, **Wellness**, and **Challenge** screens in `mobile/src/screens/` against the reference screenshots on **pages 9 and 10** of the client requirements PDF.
+
+## 1. Dashboard (`Dashboard.tsx` vs. PDF Page 9 Top-Left)
+
+| Area | Client PDF Reference (Page 9) | Implemented Mobile App (`Dashboard.tsx`) |
+| --- | --- | --- |
+| **Header &amp; Date Strip** | Month title (`October 2026`), `"Go to Today"` action, horizontal weekday date strip (`MON 12` – `FRI 16`, active `WED 14`). | Greeting + company name, Notifications bell button, `Avatar` with online dot. No date strip on Dashboard. |
+| **Summary Cards** | Top-level `"Daily Water Intake"` card (`0 / 3,000 ml`) + `"October Wellness Challenge"` card (`#13 of 25`). | 2 `StatCard`s (`Today Attendance`, `Wellness Score`), 1 `"Today's Wellness Rings"` card (Steps, Sleep, Water), and 1 Challenge `ProgressBar` card. |
+| **Goal Rows &amp; Meal Windows** | Individual rows with right-side circular progress rings for time-windowed meals (`Eat Breakfast on Time 04:00 - 10:30`, `Eat Lunch on Time 12:00 - 14:00`, `Eat Dinner on time 18:00 - 21:00`), `Water Goal`, `Daily Steps`, `Daily Sleep`, `Workout`. | Meals and Workout are not shown as separate time-windowed cards on `Dashboard`; they appear inside `Wellness.tsx` and `Goals.tsx`. |
+| **Bottom Navigation** | 4 tabs (`Home`, `Feed`, `Community`, `Settings`) with a center circular floating action button. | 5-tab `MainTabs` (`Home`, `Wellness`, `Challenge`, `Attendance`, `Profile`) without a center floating action button. |
+
+## 2. Wellness (`Wellness.tsx` vs. PDF Page 9 Top-Right)
+
+| Area | Client PDF Reference (Page 9) | Implemented Mobile App (`Wellness.tsx`) |
+| --- | --- | --- |
+| **Context** | `"Your metrics"` lives inside the `"Progress"` tab of the active challenge (`Uyir Holistic Wellness Challenge`). | Dedicated `Wellness` tab with daily summary ring (`wellnessScore` &amp; `streakDays`) + links to `Goals` and `WellnessHistory`. |
+| **Metric Cards** | Each metric (`Daily Steps`, `Daily Water Intake`, `Daily Sleep`) shows a streak flame badge (`0`, `2`, `6`), `"Today's Progress"` horizontal bar, and remaining count (e.g., `9,513 steps remaining today`). | Each metric shows a `ProgressRing`, `Measured` or `Manual` `Badge`, current/target text, and a `+ Log` button for manual entries. |
+
+## 3. Challenge (`Challenge.tsx` vs. PDF Page 9 Bottom &amp; Page 10)
+
+| Area | Client PDF Reference (Pages 9–10) | Implemented Mobile App (`Challenge.tsx`) |
+| --- | --- | --- |
+| **Header &amp; Tabs** | Challenge banner (`18 joined`, `9 days left`, `Overall completion 44%`) with 3 tabs: `Ranking`, `Progress`, `Goals`. | Matches the banner + overall `ProgressBar` + 3 tabs: `Ranking`, `Progress`, `Daily Goals`. |
+| **Ranking Tab** | Visual **top-3 podium** (avatars + rank badges 1/2/3) above the ranked participant list. | Flat `standingRow` list sorted by rank (no top-3 podium graphic). |
+| **Daily Tasks &amp; Rewards (Page 10)** | 14-day grid with task-specific illustrations and **tiered rewards per task** (e.g., Day 4 Plate Method: 1/2/3 meals → Silver/Gold/Diamond; Day 6 Plank: 1/2/3 min → Silver/Gold/Diamond; Day 13 Fasting: 12/14/16h → Silver/Gold/Diamond). | 14-day horizontal day strip + selected day card with a single `"Mark Day Complete"` / `"Completed"` toggle button (no tiered per-task reward selector or task illustrations). |

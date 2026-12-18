@@ -1,0 +1,63 @@
+---
+id: wireframes
+title: Mobile Wireframes
+sidebar_label: Wireframes
+---
+
+import { WireframeFrame } from '@site/src/components/WireframeFrame';
+
+# Mobile App Wireframes
+
+Grayscale structural wireframes for key mobile screens and workflows.
+
+<WireframeFrame
+  title="Login"
+  device="mobile"
+  caption="SafeAreaView + KeyboardAvoidingView + ScrollView with centered form card (maxWidth: 440)."
+  blocks={[
+    { label: 'Logo Circle + App Title + Subtitle', height: 72, tone: 'medium' },
+    { label: 'Work Email Input', height: 40 },
+    { label: 'Password Input', height: 40 },
+    { label: 'Sign In Button (fullWidth)', height: 42, tone: 'dark' },
+    { label: 'Role Note', height: 24 },
+  ]}
+/>
+
+<WireframeFrame
+  title="Dashboard (Home Tab)"
+  device="mobile"
+  caption="Scrollable home screen with 2-up StatCards, wrapping ProgressRings, Challenge bar, Quick Actions, and Announcements."
+  blocks={[
+    { label: 'Top Bar: Greeting + Notifications + Avatar', height: 44, tone: 'medium' },
+    { label: 'StatCard: Today Attendance | StatCard: Wellness Score', height: 64 },
+    { label: 'Card: Today Wellness Rings (Steps / Sleep / Water)', height: 84, tone: 'medium' },
+    { label: 'Card: Active Challenge ProgressBar', height: 52 },
+    { label: 'Quick Actions (Leave, Permissions, Awards, Holidays)', height: 68 },
+    { label: 'Announcements List', height: 60 },
+    { label: 'Bottom Tab Bar (Home, Wellness, Challenge, Attendance, Profile)', height: 40, tone: 'dark' },
+  ]}
+/>
+
+<WireframeFrame
+  title="Attendance & Leave Workflow"
+  device="mobile"
+  caption="Check-in/out controls with disabled guards, monthly stats, and leave/permission modal forms."
+  blocks={[
+    { label: 'Header + Monthly StatCards (Present / Avg Hrs / Late)', height: 64, tone: 'medium' },
+    { label: 'Optional Note Input + Check In / Check Out Buttons', height: 68 },
+    { label: 'Quick Nav Chips (Leave, Permissions, Holidays)', height: 36 },
+    { label: 'Daily Attendance History List', height: 90 },
+  ]}
+/>
+
+<WireframeFrame
+  title="Challenge (14-Day)"
+  device="mobile"
+  caption="Challenge banner + 3-tab switcher (Ranking, Progress, Daily Goals) + horizontal day strip."
+  blocks={[
+    { label: 'Challenge Banner + Overall Completion ProgressBar', height: 64, tone: 'medium' },
+    { label: 'Tabs: Ranking | Progress | Daily Goals', height: 36, tone: 'dark' },
+    { label: 'Horizontal Day Strip (Day 1 ... Day 14)', height: 42 },
+    { label: 'Selected Day Task Card + Mark Complete Button', height: 96 },
+  ]}
+/>

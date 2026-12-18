@@ -1,0 +1,407 @@
+---
+id: screens
+title: Mobile Screens
+sidebar_label: Screens
+---
+
+import { ScreenGuideLayout } from '@site/src/components/ScreenGuideLayout';
+
+# Mobile Screens &amp; User Guides
+
+All **14 routed mobile screens** (plus `ComponentPreview`) are documented below in the 7-section format using exact labels and rules from `mobile/src/screens/`.
+
+---
+
+## 1. Login (`Login.tsx`)
+
+**1. Purpose**: Authenticates an employee against their company tenant and restores their session. *(Shows a `Mock Employee Mode` badge when `EXPO_PUBLIC_USE_MOCK=true`.)*
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Opens automatically when you are signed out.
+
+**4. What you see**: Logo circle, **Employee Wellness** title, **Work Email** input, **Password** input, **Sign In** button, and role note (*Employee Mobile App • Role is fixed to Employee*)
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Enter your email in <strong>Work Email</strong>.</li>
+      <li>Enter your password in <strong>Password</strong>.</li>
+      <li>Tap <strong>Sign In</strong> to open the <strong>Home</strong> tab.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Login.png" alt="Mobile App Login" />}
+/>
+
+**6. Rules**: Both **Work Email** and **Password** are required. Role is fixed to Employee.
+
+**7. Next**: [Dashboard](#2-dashboard-dashboardtsx).
+
+
+---
+
+## 2. Dashboard (`Dashboard.tsx`)
+
+**1. Purpose**: Shows today's attendance, wellness score, daily rings, active challenge progress, quick actions, and company announcements in one place.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in on **Login** (opens **Home** tab by default), or tap **Home** in the bottom tab bar.
+
+**4. What you see**: Greeting + company name, bell icon (**Notifications**), **Avatar**, **Today Attendance** and **Wellness Score** cards, **Today's Wellness Rings** card (Steps, Sleep, Water + **History** button), active challenge **ProgressBar**, **Quick Actions** (**Leave**, **Permissions**, **Awards**, **Holiday Calendar**), and **Announcements**
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Check <strong>Today Attendance</strong> and <strong>Wellness Score</strong> at the top.</li>
+      <li>Tap <strong>History</strong> on <strong>Today&apos;s Wellness Rings</strong> to open <strong>WellnessHistory</strong>.</li>
+      <li>Tap any button in <strong>Quick Actions</strong> to jump to <strong>Leave</strong>, <strong>Permissions</strong>, <strong>Awards</strong>, or <strong>Holiday Calendar</strong>.</li>
+      <li>Tap the bell icon to open <strong>Notifications</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Dashboard.png" alt="Mobile App Dashboard (Home)" />}
+/>
+
+**6. Rules**: Read-only overview; actions navigate to dedicated screens.
+
+**7. Next**: [Attendance](#3-attendance-attendancetsx) • [Wellness](#6-wellness-wellnesstsx) • [Notifications](#12-notifications-notificationstsx).
+
+---
+
+## 3. Attendance (`Attendance.tsx`)
+
+**1. Purpose**: Lets employees check in and check out each day, view monthly attendance stats, and browse daily working-hour logs.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in on **Login**, then tap the **Attendance** tab in the bottom navigation bar.
+
+**4. What you see**: Monthly `StatCard`s (Present Days, Avg Hours/Day, Late Days), optional note `Input`, **Check In** and **Check Out** buttons, quick-nav chips (**Leave**, **Permissions**, **Holidays**), and daily history rows
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Optionally type a note before checking in.</li>
+      <li>Tap <strong>Check In</strong> when you start work.</li>
+      <li>Tap <strong>Check Out</strong> when you finish work to calculate total hours.</li>
+      <li>Tap <strong>Leave</strong>, <strong>Permissions</strong>, or <strong>Holidays</strong> chips to open those screens.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Attendance.png" alt="Mobile App Attendance" />}
+/>
+
+**6. Rules**: **Check In** is disabled once checked in or while submitting. **Check Out** is disabled until checked in, and disabled after checking out.
+
+**7. Next**: [Leave](#4-leave-leavetsx) • [Permissions](#5-permissions-permissionstsx) • [Attendance Flow](/docs/user-flows#1-attendance-flow-mobile--web).
+
+---
+
+## 4. Leave (`Leave.tsx`)
+
+**1. Purpose**: Shows your remaining leave balances and your past leave requests. You can apply for new leave or cancel a pending request.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in → **Home** tab → **Quick Actions** → **Leave** (or **Attendance** tab → **Leave** chip).
+
+**4. What you see**: **Leave** title, **Apply Leave** button, balance `StatCard`s (`Used X/Y`), **Leave Requests** card with status badges (`pending`, `approved`, `rejected`, `cancelled`), **Cancel Request** button on `pending` rows, and **Apply for Leave** modal (**Leave Type**, **Start Date**, **End Date**, **Reason**, **Cancel**, **Submit**)
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Tap <strong>Apply Leave</strong>.</li>
+      <li>Choose a <strong>Leave Type</strong> (defaults to <strong>Annual Leave</strong>).</li>
+      <li>Pick <strong>Start Date</strong> and <strong>End Date</strong> (both default to today).</li>
+      <li>Type your reason in <strong>Reason</strong> and tap <strong>Submit</strong>.</li>
+      <li>To cancel a <strong>pending</strong> request, tap <strong>Cancel Request</strong> on its row.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Leave.png" alt="Mobile App Leave" />}
+/>
+
+**6. Rules**: **Reason** is required (`Please provide a reason for leave.`). Only **pending** requests can be cancelled. Approvals/rejections happen in Web Portal **Approvals**.
+
+**7. Next**: [Web Portal Approvals](/docs/web-portal/pages#5-approvals-approvalstsx) • [Leave Flow](/docs/user-flows#2-leave-request--approval-flow-mobile--web-portal).
+
+---
+
+## 5. Permissions (`Permissions.tsx`)
+
+**1. Purpose**: Lets employees apply for late arrival, early departure, or short-duration absence permissions and track their approval status.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in → **Home** tab → **Quick Actions** → **Permissions** (or **Attendance** tab → **Permissions** chip).
+
+**4. What you see**: **Permissions** header, **New Request** button, request history list with status badges (`pending`, `approved`, `rejected`, `cancelled`), and **New Permission Request** modal (type selector, date picker, `From` / `To` `HH:mm` inputs, reason input, **Submit**)
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Tap <strong>New Request</strong>.</li>
+      <li>Select permission type (<code>late_arrival</code>, <code>early_departure</code>, or <code>short_absence</code>).</li>
+      <li>Pick the date and enter <strong>From</strong> and <strong>To</strong> times (<code>HH:mm</code>).</li>
+      <li>Enter a <strong>Reason</strong> and tap <strong>Submit</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Permissions.png" alt="Mobile App Permissions" />}
+/>
+
+**6. Rules**: Reason is required. Approvals/rejections happen in Web Portal **Approvals**.
+
+**7. Next**: [Web Portal Approvals](/docs/web-portal/pages#5-approvals-approvalstsx) • [Permissions Flow](/docs/user-flows#3-permission-request--approval-flow-mobile--web-portal).
+
+---
+
+## 6. Wellness (`Wellness.tsx`)
+
+**1. Purpose**: Tracks daily wellness score, streak days, and individual metrics while distinguishing automatically **Measured** data from **Manual** entries.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in → tap the **Wellness** tab in the bottom bar.
+
+**4. What you see**: Header with **Goals** and **History** buttons, daily summary `ProgressRing` + score/streak card, metric cards with `Measured` or `Manual` `Badge` and **+ Log** button, and manual entry `Modal`
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review your daily score and each metric&apos;s <code>Measured</code> / <code>Manual</code> badge.</li>
+      <li>Tap <strong>+ Log</strong> on a metric to open the entry modal.</li>
+      <li>Enter a positive number (steps, ml, hours, kcal, or meal) and tap <strong>Save Entry</strong>.</li>
+      <li>Tap <strong>Goals</strong> or <strong>History</strong> in the header to view targets or reports.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Wellness.png" alt="Mobile App Wellness" />}
+/>
+
+**6. Rules**: Manual entry value must be a valid positive number (`Enter a valid positive number`).
+
+**7. Next**: [WellnessHistory](#7-wellnesshistory-wellnesshistorytsx) • [Goals](#8-goals-goalstsx) • [Wellness Goals Flow](/docs/user-flows#4-wellness-goals-flow-web-configuration--mobile-tracking).
+
+---
+
+## 7. WellnessHistory (`WellnessHistory.tsx`)
+
+**1. Purpose**: Displays historical wellness scores, completion percentages, and `Measured` vs `Manual` breakdowns by day or week.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: From **Home** (`Dashboard`) tap **History**, or from **Wellness** tap **History**.
+
+**4. What you see**: `Daily` and `Weekly` `Tabs`, 4 summary `StatCard`s, and entry rows with date, `Measured`/`Manual` badges, score badge, and `ProgressBar`
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Switch between <strong>Daily</strong> and <strong>Weekly</strong> tabs.</li>
+      <li>Review the 4 summary cards and scroll through historical entries.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/WellnessHistory.png" alt="Mobile App WellnessHistory" />}
+/>
+
+**6. Rules**: Read-only historical report.
+
+**7. Next**: [Wellness](#6-wellness-wellnesstsx).
+
+---
+
+## 8. Goals (`Goals.tsx`)
+
+**1. Purpose**: Displays company and personal wellness goals with current-period progress, percentage, remaining target, and personal goal management.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: From **Wellness** tab, tap **Goals** in the header.
+
+**4. What you see**: **+ Personal** button, filter `Tabs` (`All`, `Company`, `Personal`), and goal cards with `ProgressBar`, completion percentage, remaining target, status/period `Badge`s, and **+ Progress**, **Edit**, and **Cancel** actions
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Tap <strong>All</strong>, <strong>Company</strong>, or <strong>Personal</strong> to filter goals.</li>
+      <li>Tap <strong>+ Personal</strong> to create a personal daily, weekly, or monthly goal.</li>
+      <li>Tap <strong>+ Progress</strong> on any active goal to log incremental or absolute progress, or <strong>Edit</strong>/<strong>Cancel</strong> on your own personal goals.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Goals.png" alt="Mobile App Goals" />}
+/>
+
+**6. Rules**: Employees can create, edit, and cancel only their own personal goals; company goals are read-only for configuration. Progress cannot be negative.
+
+**7. Next**: [Web Portal WellnessGoals](/docs/web-portal/pages#11-wellnessgoals-wellnessgoalstsx).
+
+---
+
+## 9. Challenge (`Challenge.tsx`)
+
+**1. Purpose**: Displays the active 14-day wellness challenge, team leaderboard, overall progress, and daily task completion.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Sign in → tap the **Challenge** tab in the bottom bar.
+
+**4. What you see**: Challenge banner + overall `ProgressBar`, 3 `Tabs` (**Ranking**, **Progress**, **Daily Goals**), horizontal day pill strip (`Day 1`–`Day 14`), task details, and **Mark Day Complete** / **Completed ✓** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Open the <strong>Daily Goals</strong> tab (default).</li>
+      <li>Tap a day pill in the horizontal strip.</li>
+      <li>Read the task description and instructions, then tap <strong>Mark Day Complete</strong>.</li>
+      <li>Switch to <strong>Ranking</strong> to view the leaderboard or <strong>Progress</strong> to see all 14 days.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Challenge.png" alt="Mobile App Challenge" />}
+/>
+
+**6. Rules**: Task toggle button shows loading and disables while `togglingId` matches the task.
+
+**7. Next**: [Awards](#10-awards-awardstsx) • [Reference UI Comparison](/docs/mobile-app/reference-ui-comparison).
+
+---
+
+## 10. Awards (`Awards.tsx`)
+
+**1. Purpose**: Shows total recognition points, progress toward the next tier, and earned **Silver**, **Gold**, and **Diamond** badges.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: **Home** tab → **Quick Actions** → **Awards** (or **Profile** tab → **Awards**).
+
+**4. What you see**: Points &amp; tier `StatCard`s, tier `ProgressBar`, filter `Tabs` (`All`, `Silver`, `Gold`, `Diamond`), and earned badge cards
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>View your total points and progress bar toward the next award tier.</li>
+      <li>Tap <strong>All</strong>, <strong>Silver</strong>, <strong>Gold</strong>, or <strong>Diamond</strong> to filter earned badges.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Awards.png" alt="Mobile App Awards" />}
+/>
+
+**6. Rules**: Read-only on mobile; award rules are configured in Web Portal **AwardConfiguration**.
+
+**7. Next**: [Awards Flow](/docs/user-flows#5-awards--recognition-flow-web-configuration--mobile-awards).
+
+---
+
+## 11. HolidayCalendar (`HolidayCalendar.tsx`)
+
+**1. Purpose**: Lists upcoming public and company holidays for the tenant.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: **Home** → **Holiday Calendar**, **Attendance** → **Holidays**, or **Profile** → **Holiday Calendar**.
+
+**4. What you see**: Filter `Tabs` (`All`, `Public`, `Company`) and holiday cards with name, date, and description
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Tap <strong>All</strong>, <strong>Public</strong>, or <strong>Company</strong> to filter the holiday list.</li>
+      <li>Scroll to view upcoming dates.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/HolidayCalendar.png" alt="Mobile App HolidayCalendar" />}
+/>
+
+**6. Rules**: Read-only calendar.
+
+**7. Next**: [Leave](#4-leave-leavetsx).
+
+---
+
+## 12. Notifications (`Notifications.tsx`)
+
+**1. Purpose**: Displays leave, permission, wellness, and award notifications with unread tracking.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Tap the bell icon on **Home** (`Dashboard`) or open **Notifications** from **Profile**.
+
+**4. What you see**: `All` and `Unread` `Tabs`, **Mark All Read** ghost button, and notification cards
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Switch between <strong>All</strong> and <strong>Unread</strong> tabs.</li>
+      <li>Tap any unread notification card to mark it as read.</li>
+      <li>Tap <strong>Mark All Read</strong> to clear all unread items.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Notifications.png" alt="Mobile App Notifications" />}
+/>
+
+**6. Rules**: Tapping an unread card triggers mark-as-read and updates the list.
+
+**7. Next**: [Dashboard](#2-dashboard-dashboardtsx).
+
+---
+
+## 13. Profile (`Profile.tsx`)
+
+**1. Purpose**: Shows employee profile details, company info, shortcuts to secondary screens, and **Sign Out**.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: Tap the **Profile** tab in the bottom bar.
+
+**4. What you see**: `Avatar`, employee name/designation, employee code `Badge`, employment details card, navigation buttons (**Awards**, **Holiday Calendar**, **Notifications**, **Settings**), and **Sign Out** danger button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review your department, designation, and employee code.</li>
+      <li>Tap any shortcut button to open <strong>Awards</strong>, <strong>Holiday Calendar</strong>, <strong>Notifications</strong>, or <strong>Settings</strong>.</li>
+      <li>Tap <strong>Sign Out</strong> to end your session.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Profile.png" alt="Mobile App Profile" />}
+/>
+
+**6. Rules**: Profile fields are read-only on mobile.
+
+**7. Next**: [Settings](#14-settings-settingstsx).
+
+---
+
+## 14. Settings (`Settings.tsx`)
+
+**1. Purpose**: Lets employees toggle local notification/reminder preferences, inspect API mode, and securely log out.
+
+**2. Who uses it**: Employee
+
+**3. How to open it**: **Profile** tab → **Settings**.
+
+**4. What you see**: 3 `Switch` rows (Meal Reminders, Wearable Sync, Push Notifications), API base URL &amp; mock-mode info, and **Secure Logout** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Toggle any <code>Switch</code> to enable or disable local reminders/sync preferences.</li>
+      <li>Tap <strong>Secure Logout</strong> to sign out and return to <strong>Login</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/mobile-app/Settings.png" alt="Mobile App Settings" />}
+/>
+
+**6. Rules**: Toggle preferences are local state (`useSettings.ts`) and show an info toast on change.
+
+**7. Next**: [Login](#1-login-logintsx).

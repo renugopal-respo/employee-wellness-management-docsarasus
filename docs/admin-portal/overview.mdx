@@ -1,0 +1,35 @@
+---
+id: overview
+title: Super Admin Portal Overview
+sidebar_label: Overview
+---
+
+# Super Admin Portal (`admin-portal/`)
+
+Separate React + Vite administrative portal for platform-level multi-tenant management, using `react-router-dom`, `lucide-react`, and `recharts`.
+
+## Application Flow
+
+Super Admins sign in and land on **Platform Overview**, which shows company counts, active tenants, total employees, and recent companies. From the sidebar, they manage tenant lifecycle, plans, and platform configuration:
+
+- Monitor platform-wide KPIs, monthly growth chart, and recent companies (`PlatformDashboard`).
+- Search, inspect, and activate or suspend tenant companies (`CompanyList`, `CompanyDetails`).
+- Onboard new companies with an isolated database schema, admin account, and default settings (`Onboarding`).
+- Manage subscription plans and toggle feature flags across tenants (`Plans`, `FeatureManagement`).
+- Create global wellness or award templates and review platform audit logs (`Templates`, `AuditLogs`).
+
+**Flow:** `Login > Platform Overview > open a management page > save changes > review status or audit log`
+
+## Routes (`admin-portal/src/routes/AppRoutes.tsx`)
+
+| Route | Page | Sidebar Label |
+| --- | --- | --- |
+| `/login` | `Login` | — (Public) |
+| `/dashboard` | `PlatformDashboard` | Platform Overview |
+| `/companies` | `CompanyList` | Companies |
+| `/companies/:id` | `CompanyDetails` | — (Detail route) |
+| `/onboarding` | `Onboarding` | Company Onboarding |
+| `/plans` | `Plans` | Subscription Plans |
+| `/features` | `FeatureManagement` | Feature Management |
+| `/templates` | `Templates` | Global Templates |
+| `/audit-logs` | `AuditLogs` | Audit Logs |

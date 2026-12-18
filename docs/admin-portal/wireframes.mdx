@@ -1,0 +1,36 @@
+---
+id: wireframes
+title: Admin Portal Wireframes
+sidebar_label: Wireframes
+---
+
+import { WireframeFrame } from '@site/src/components/WireframeFrame';
+
+# Super Admin Portal Wireframes
+
+<WireframeFrame
+  title="Admin Portal — PlatformDashboard"
+  device="web"
+  sidebarItems={['Platform Overview', 'Companies', 'Onboarding', 'Plans', 'Features', 'Templates', 'Audit Logs']}
+  caption="3 KPI StatCards + Recharts AreaChart (Monthly Growth) + Companies Table."
+  blocks={[
+    { label: 'StatCard: Total Companies', height: 52, width: '31%' },
+    { label: 'StatCard: Active Companies', height: 52, width: '31%' },
+    { label: 'StatCard: Total Employees', height: 52, width: '31%' },
+    { label: 'Recharts AreaChart: Monthly Growth', height: 92, tone: 'medium' },
+    { label: 'Registered Companies Table', height: 80 },
+  ]}
+/>
+
+<WireframeFrame
+  title="Admin Portal — Company Onboarding"
+  device="web"
+  sidebarItems={['Platform Overview', 'Companies', 'Onboarding', 'Plans']}
+  caption="Multi-field onboarding form provisioning an isolated tenant schema + admin invite link box."
+  blocks={[
+    { label: 'Company Name / Code / Industry / Plan Select', height: 64, tone: 'medium' },
+    { label: 'Initial Admin Name / Email', height: 48 },
+    { label: 'Default Annual Leave Days & Steps Target', height: 48 },
+    { label: 'Create Tenant Schema Button + Invite Link Output Box', height: 52, tone: 'dark' },
+  ]}
+/>

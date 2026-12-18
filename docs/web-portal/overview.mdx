@@ -1,0 +1,44 @@
+---
+id: overview
+title: Web Portal Overview
+sidebar_label: Overview
+---
+
+# Employee Web Portal (`web-portal/`)
+
+Responsive React + Vite web portal for **Employees**, **Managers**, **HR**, and **Company Admins**, using `react-router-dom`, `lucide-react` icons, and `recharts`.
+
+## Application Flow
+
+After signing in, users open the **Dashboard** with a sidebar filtered by their role (`employee`, `manager`, `hr`, or `company_admin`). Employees handle their own attendance, leave, and wellness, while managers, HR, and admins manage teams and company configuration:
+
+- View attendance summary, team wellness rings, active challenge progress, and announcements (`Dashboard`).
+- Check in and check out, review attendance logs, and submit leave or permission requests (`Attendance`, `MyLeavePermissions`).
+- Approve or reject pending leave and permission requests (`Approvals` for managers, HR, and admins).
+- Manage employees, departments, designations, role permissions, and leave policies (`EmployeesTeams`, `DepartmentsDesignations`, `RolePermissions`, `LeavePolicies`).
+- Configure wellness goals, manage challenges, set award rules, and inspect analytics and reports (`WellnessGoals`, `ChallengeManagement`, `AwardConfiguration`, `Analytics`, `Reports`).
+
+**Flow:** `Login > Dashboard > choose a module > complete the task > see the updated status or report`
+
+## Routes &amp; Role-Based Navigation
+
+`PortalLayout` filters sidebar items by `user.role` (`employee`, `manager`, `hr`, `company_admin`), while `ProtectedRoute` enforces authentication (`!user` → `/login`).
+
+| Route | Page | Visible Roles |
+| --- | --- | --- |
+| `/login` | `Login` | Public |
+| `/dashboard` | `Dashboard` | All 4 roles |
+| `/my-leave` | `MyLeavePermissions` | All 4 roles |
+| `/attendance` | `Attendance` | All 4 roles |
+| `/approvals` | `Approvals` | `manager`, `hr`, `company_admin` |
+| `/employees` | `EmployeesTeams` | `manager`, `hr`, `company_admin` |
+| `/employees/:id` | `EmployeeDetails` | `manager`, `hr`, `company_admin` (detail/new) |
+| `/departments` | `DepartmentsDesignations` | `hr`, `company_admin` |
+| `/role-permissions` | `RolePermissions` | `hr`, `company_admin` |
+| `/leave-policies` | `LeavePolicies` | `hr`, `company_admin` |
+| `/wellness-goals` | `WellnessGoals` | All 4 roles |
+| `/challenges` | `ChallengeManagement` | All 4 roles |
+| `/analytics` | `Analytics` | `manager`, `hr`, `company_admin` |
+| `/awards` | `AwardConfiguration` | `hr`, `company_admin` |
+| `/reports` | `Reports` | `manager`, `hr`, `company_admin` |
+| `/announcements` | `Announcements` | All 4 roles |

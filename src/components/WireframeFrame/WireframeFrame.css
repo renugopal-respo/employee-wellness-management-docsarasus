@@ -1,0 +1,118 @@
+.wireframe-card {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+  border-radius: var(--ew-radius-md);
+  padding: var(--ew-space-lg);
+  margin: var(--ew-space-md) 0;
+}
+
+.wireframe-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--ew-space-md);
+  padding-bottom: var(--ew-space-sm);
+  border-bottom: 1px dashed #9ca3af;
+}
+
+.wireframe-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.wireframe-card__tag {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: var(--ew-radius-xs);
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.wireframe-shell--mobile {
+  max-width: 280px;
+  margin: 0 auto;
+  border: 2px solid #4b5563;
+  border-radius: var(--ew-radius-lg);
+  background: #ffffff;
+  padding: var(--ew-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-sm);
+}
+
+.wireframe-shell--web {
+  border: 2px solid #4b5563;
+  border-radius: var(--ew-radius-sm);
+  background: #ffffff;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.wireframe-web-sidebar {
+  background: #e5e7eb;
+  border-right: 1px solid #d1d5db;
+  padding: var(--ew-space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ew-space-xs);
+}
+
+.wireframe-web-nav-item {
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: var(--ew-radius-xs);
+  background: #d1d5db;
+  color: #1f2937;
+}
+
+.wireframe-web-main {
+  padding: var(--ew-space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ew-space-sm);
+  align-content: flex-start;
+}
+
+.wireframe-block {
+  border: 1px dashed #6b7280;
+  border-radius: var(--ew-radius-xs);
+  padding: var(--ew-space-xs) var(--ew-space-sm);
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.wireframe-block--light {
+  background: #f9fafb;
+}
+
+.wireframe-block--medium {
+  background: #e5e7eb;
+}
+
+.wireframe-block--dark {
+  background: #d1d5db;
+}
+
+.wireframe-card__caption {
+  margin-top: var(--ew-space-sm);
+  font-size: 12px;
+  color: #4b5563;
+}
+
+@media (max-width: 640px) {
+  .wireframe-shell--web {
+    grid-template-columns: 1fr;
+  }
+}

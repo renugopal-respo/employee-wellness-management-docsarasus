@@ -1,0 +1,42 @@
+---
+id: overview
+title: Mobile App Overview
+sidebar_label: Overview
+---
+
+# Employee Mobile App (`mobile/`)
+
+Standalone **React Native (Expo)** application with TypeScript strict mode, `react-native-safe-area-context`, `@react-navigation/native`, `@react-navigation/bottom-tabs`, and `@expo/vector-icons` (`Ionicons`).
+
+## Application Flow
+
+Employees sign in once and land on the **Dashboard**, where they can see their attendance status, wellness score, daily wellness rings, and active challenge progress. From there, they switch tabs or open quick screens to complete daily tasks:
+
+- Check in and check out and view attendance history (`Attendance`).
+- Log daily wellness metrics, view assigned or personal goals, and check reports (`Wellness`, `Goals`, `WellnessHistory`).
+- Join wellness challenges, mark daily tasks complete, and view rankings (`Challenge`).
+- Apply for leave or permissions and check upcoming company holidays (`Leave`, `Permissions`, `HolidayCalendar`).
+- View earned awards, notifications, and profile settings (`Awards`, `Notifications`, `Profile`, `Settings`).
+
+**Flow:** `Login > Dashboard > choose a module > complete the task > see the status or notification`
+
+## Navigation Architecture
+
+- **`AuthStack`** (`mobile/src/navigation/AuthStack.tsx`): `Login`
+- **`MainTabs`** (`mobile/src/navigation/MainTabs.tsx`):
+  - `DashboardTab` → `Dashboard` (*Home*, `home` icon)
+  - `WellnessTab` → `Wellness` (*Wellness*, `heart` icon)
+  - `ChallengeTab` → `Challenge` (*Challenge*, `trophy` icon)
+  - `AttendanceTab` → `Attendance` (*Attendance*, `calendar` icon)
+  - `ProfileTab` → `Profile` (*Profile*, `person` icon)
+- **`MainStack`** (`mobile/src/navigation/RootNavigator.tsx`):
+  - `MainTabs`
+  - `Leave` (*Leave Management*)
+  - `Permissions` (*Permissions*)
+  - `Goals` (*Wellness Goals*)
+  - `WellnessHistory` (*Wellness Reports*)
+  - `Awards` (*Awards & Badges*)
+  - `HolidayCalendar` (*Holiday Calendar*)
+  - `Notifications` (*Notifications*)
+  - `Settings` (*Settings*)
+- **Unregistered Gallery**: `ComponentPreview` (`mobile/src/screens/ComponentPreview/`)

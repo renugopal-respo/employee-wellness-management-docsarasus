@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="40" viewBox="0 0 160 40" fill="none">
+  <rect x="1" y="1" width="158" height="38" rx="8" fill="#121821" stroke="#14B8A6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="22" cy="20" r="10" fill="rgba(20, 184, 166, 0.14)" stroke="#14B8A6" stroke-width="1.5"/>
+  <path d="M16 20H19L21 15L23 25L25 20H28" stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="40" y="17" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11" font-weight="700">WELLNESS PORTAL</text>
+  <text x="40" y="29" fill="#F59E0B" font-family="Inter, sans-serif" font-size="9" font-weight="600">PLACEHOLDER LOGO</text>
+</svg>

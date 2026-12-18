@@ -1,0 +1,101 @@
+---
+id: user-flows
+title: User Flows
+sidebar_label: User Flows
+---
+
+# User Flow Diagrams
+
+All six primary platform workflows modeled from the implemented Mobile App, Web Portal, and Super Admin Portal flows.
+
+## 1. Attendance Flow (Mobile &amp; Web)
+
+```mermaid
+flowchart TD
+  A["Open Attendance Screen"] --> B{"Already Checked In Today?"}
+  B -- "No" --> C["Enter Optional Note"]
+  C --> D["Tap Check In"]
+  D --> E["Record Check-In Time & Status"]
+  E --> F["Check In Disabled / Check Out Enabled"]
+  B -- "Yes" --> G{"Already Checked Out?"}
+  G -- "No" --> H["Tap Check Out"]
+  H --> I["Calculate Total Working Hours"]
+  I --> J["Both Check In & Check Out Disabled"]
+  G -- "Yes" --> J
+```
+
+## 2. Leave Request &amp; Approval Flow (Mobile + Web Portal)
+
+```mermaid
+flowchart TD
+  A["Employee Opens Leave"] --> B["View Balances & Request History"]
+  B --> C["Open Apply Leave Modal"]
+  C --> D["Select Type, Start/End Dates, Reason"]
+  D --> E{"Valid Reason?"}
+  E -- "No" --> F["Show Inline Validation Error"]
+  E -- "Yes" --> G["Submit Request (Status: Pending)"]
+  G --> H{"Employee Cancels?"}
+  H -- "Yes" --> I["Status: Cancelled"]
+  H -- "No" --> J["Manager / HR Opens Web Approvals"]
+  J --> K{"Decision"}
+  K -- "Approve" --> L["Status: Approved + Balance Deducted"]
+  K -- "Reject" --> M["Status: Rejected + Employee Notified"]
+```
+
+## 3. Permission Request &amp; Approval Flow (Mobile + Web Portal)
+
+```mermaid
+flowchart TD
+  A["Employee Opens Permissions"] --> B["Open New Request Modal"]
+  B --> C["Select Type (Late / Early / Short Absence)"]
+  C --> D["Select Date, From/To Time & Reason"]
+  D --> E{"Valid Input?"}
+  E -- "No" --> F["Show Inline Error / Toast"]
+  E -- "Yes" --> G["Submit Request (Status: Pending)"]
+  G --> H["Manager / HR Opens Web Approvals (Permissions Tab)"]
+  H --> I{"Decision"}
+  I -- "Approve" --> J["Status: Approved"]
+  I -- "Reject" --> K["Status: Rejected"]
+```
+
+## 4. Wellness Goals Flow (Web Configuration + Mobile Tracking)
+
+```mermaid
+flowchart TD
+  A["HR Opens Web WellnessGoals"] --> B["Create Goal (Metric, Target, Source) or Toggle Active"]
+  B --> C["Goal Stored in Tenant Schema"]
+  C --> D["Employee Opens Mobile Wellness / Goals"]
+  D --> E{"Metric Source"}
+  E -- "Measured" --> F["Display Auto-Synced ProgressRing (Measured Badge)"]
+  E -- "Manual" --> G["Employee Taps + Log"]
+  G --> H{"Positive Number?"}
+  H -- "No" --> I["Show Validation Error"]
+  H -- "Yes" --> J["Save Entry (Manual Badge) & Update Score"]
+```
+
+## 5. Awards &amp; Recognition Flow (Web Configuration + Mobile Awards)
+
+```mermaid
+flowchart TD
+  A["HR Opens Web AwardConfiguration"] --> B["Toggle Qualification Rules (Silver / Gold / Diamond)"]
+  A --> C["Issue Manual Award via Modal"]
+  B --> D["Rules Evaluate Wellness, Attendance & Challenge Points"]
+  C --> E["Record Added to Distribution History"]
+  D --> E
+  E --> F["Employee Opens Mobile Awards"]
+  F --> G["View Points, Tier ProgressBar & Filterable Badges"]
+```
+
+## 6. Company Onboarding Flow (Super Admin Portal)
+
+```mermaid
+flowchart TD
+  A["Super Admin Opens Onboarding"] --> B["Fill Company Name, Code, Industry, Plan"]
+  B --> C["Set Initial Admin & Default Leave / Steps"]
+  C --> D["Submit Onboarding Form"]
+  D --> E{"Schema & Plan Valid?"}
+  E -- "No" --> F["Rollback Schema & Show Error Toast"]
+  E -- "Yes" --> G["Create Tenant Schema + Admin User + Audit Log"]
+  G --> H["Display Generated Invite Link"]
+  H --> I["Company Admin Accepts Invite (/auth/accept-invite)"]
+```

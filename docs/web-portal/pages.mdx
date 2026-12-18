@@ -1,0 +1,452 @@
+---
+id: pages
+title: Web Portal Pages
+sidebar_label: Pages
+---
+
+import { ScreenGuideLayout } from '@site/src/components/ScreenGuideLayout';
+
+# Employee Web Portal — Pages &amp; User Guides
+
+All **16 web portal pages** are documented below in the 7-section format, with screenshots stored in `design-docs/static/img/web-portal/`.
+
+---
+
+## 1. Login (`Login.tsx`)
+
+**1. Purpose**: Signs a company user into the web portal and loads their role-based navigation.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Open the portal root URL or get redirected when signed out (`/login`).
+
+**4. What you see**: Role selector (mock mode), **Work Email** input, **Password** input, and **Sign In** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Select a role (when mock mode is active).</li>
+      <li>Enter your <strong>Work Email</strong> and <strong>Password</strong>.</li>
+      <li>Click <strong>Sign In</strong> to open <strong>Dashboard</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Login.png" alt="Web Portal Login" />}
+/>
+
+**6. Rules**: Valid email and non-empty password are required.
+
+**7. Next**: [Dashboard](#2-dashboard-dashboardtsx).
+
+---
+
+## 2. Dashboard (`Dashboard.tsx`)
+
+**1. Purpose**: Gives a live summary of company attendance, average hours, wellness participation, active challenges, department rings, and announcements/holidays.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Sign in on **Login** (opens `/dashboard` by default) or click **Dashboard** in the sidebar.
+
+**4. What you see**: 4 `StatCard`s, **Team Wellness Rings** (`ProgressRing`s), active challenge `ProgressBar`, and **Announcements &amp; Upcoming Holidays** card
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review the 4 KPI cards at the top.</li>
+      <li>Check department participation rings and upcoming holidays.</li>
+      <li>Use the sidebar (or Header role switcher in mock mode) to open other modules.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Dashboard.png" alt="Web Portal Dashboard" />}
+/>
+
+**6. Rules**: Sidebar links adjust by role (`employee`, `manager`, `hr`, `company_admin`).
+
+**7. Next**: [Attendance](#3-attendance-attendancetsx) • [Approvals](#5-approvals-approvalstsx).
+
+---
+
+## 3. Attendance (`Attendance.tsx`)
+
+**1. Purpose**: Displays daily check-in/out records, working hours, and attendance status across the team.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Attendance** in the sidebar (`/attendance`).
+
+**4. What you see**: 4 summary `StatCard`s and a searchable, status-filterable `Table` (`all`, `present`, `late`, `on_leave`)
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Type a name in the search box to filter records.</li>
+      <li>Use the status dropdown to filter by <code>present</code>, <code>late</code>, or <code>on_leave</code>.</li>
+      <li>Use <strong>Prev</strong> / <strong>Next</strong> below the table to paginate.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Attendance.png" alt="Web Portal Attendance" />}
+/>
+
+**6. Rules**: Read-only table view; pagination buttons disable at the first/last page.
+
+**7. Next**: [MyLeavePermissions](#4-myleavepermissions-myleavepermissionstsx) • [Reports](#15-reports-reportstsx).
+
+---
+
+## 4. MyLeavePermissions (`MyLeavePermissions.tsx`)
+
+**1. Purpose**: Lets users view their leave balances, apply for leave or permission, and cancel pending leave requests.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **My Leave &amp; Permissions** in the sidebar (`/my-leave`).
+
+**4. What you see**: 3 balance `StatCard`s, **Apply Leave** and **Request Permission** buttons, `Tabs` (**Leave**, **Permissions**), `Table`, and modal forms
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Click <strong>Apply Leave</strong> (or <strong>Request Permission</strong>) to open the modal.</li>
+      <li>Fill in type, dates/times, and reason, then click <strong>Submit</strong>.</li>
+      <li>Click <strong>Cancel</strong> on any <code>pending</code> leave row to withdraw it.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/MyLeavePermissions.png" alt="Web Portal My Leave and Permissions" />}
+/>
+
+**6. Rules**: Reason is required. Only `pending` leave rows show **Cancel**.
+
+**7. Next**: [Approvals](#5-approvals-approvalstsx) • [Leave Flow](/docs/user-flows#2-leave-request--approval-flow-mobile--web-portal).
+
+---
+
+## 5. Approvals (`Approvals.tsx`)
+
+**1. Purpose**: Lets managers and HR review pending leave and permission requests and approve or reject them.
+
+**2. Who uses it**: Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Approvals** in the sidebar (`/approvals`).
+
+**4. What you see**: `Tabs` (**Leave Requests**, **Permissions**) with pending count badges, and a `Table` with inline **Approve** and **Reject** buttons on `pending` rows
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Choose <strong>Leave Requests</strong> or <strong>Permissions</strong> tab.</li>
+      <li>Find a row with status <code>PENDING</code>.</li>
+      <li>Click <strong>Approve</strong> or <strong>Reject</strong> to process the request.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Approvals.png" alt="Web Portal Approvals" />}
+/>
+
+**6. Rules**: Only `manager`, `hr`, and `company_admin` roles see **Approvals** in the sidebar. Processed rows show `--` instead of buttons.
+
+**7. Next**: [LeavePolicies](#10-leavepolicies-leavepoliciestsx).
+
+---
+
+## 6. EmployeesTeams (`EmployeesTeams.tsx`)
+
+**1. Purpose**: Lists all company employees with department filtering, search, and navigation to create or edit profiles.
+
+**2. Who uses it**: Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Employees &amp; Teams** in the sidebar (`/employees`).
+
+**4. What you see**: **Add Employee** button, search input, department filter, and employee `Table` with `Avatar`, `Badge`, and **View / Edit** buttons
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Search by name/email or filter by department.</li>
+      <li>Click <strong>View / Edit</strong> on a row to open <strong>EmployeeDetails</strong>.</li>
+      <li>Click <strong>Add Employee</strong> to create a new profile.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/EmployeesTeams.png" alt="Web Portal Employees and Teams" />}
+/>
+
+**6. Rules**: Visible to `manager`, `hr`, and `company_admin`.
+
+**7. Next**: [EmployeeDetails](#7-employeedetails-employeedetailstsx).
+
+---
+
+## 7. EmployeeDetails (`EmployeeDetails.tsx`)
+
+**1. Purpose**: Creates a new employee record or edits an existing employee's profile, role, department, and designation.
+
+**2. Who uses it**: Manager, HR, Company Admin
+
+**3. How to open it**: From **Employees &amp; Teams**, click **Add Employee** (`/employees/new`) or **View / Edit** (`/employees/:id`).
+
+**4. What you see**: 8-field form (`Input`s + Role `Select`), **Cancel**, and **Save** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Fill in or update the employee fields and choose their <strong>Role</strong>.</li>
+      <li>Click <strong>Save</strong> to store changes and return to the directory.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/EmployeeDetails.png" alt="Web Portal Employee Details" />}
+/>
+
+**6. Rules**: Required fields validate inline before submit.
+
+**7. Next**: [EmployeesTeams](#6-employeesteams-employeesteamstsx) • [DepartmentsDesignations](#8-departmentsdesignations-departmentsdesignationstsx).
+
+---
+
+## 8. DepartmentsDesignations (`DepartmentsDesignations.tsx`)
+
+**1. Purpose**: Displays company departments and designations and lets HR add new departments.
+
+**2. Who uses it**: HR, Company Admin
+
+**3. How to open it**: Sign in → click **Departments** in the sidebar (`/departments`).
+
+**4. What you see**: **Add Department** button, two `Table`s (**Departments** and **Designations**), and **Add Department** modal
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review existing departments and designations in the two tables.</li>
+      <li>Click <strong>Add Department</strong>, enter name and head, and submit.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/DepartmentsDesignations.png" alt="Web Portal Departments" />}
+/>
+
+**6. Rules**: Visible to `hr` and `company_admin`. Department name is required.
+
+**7. Next**: [RolePermissions](#9-rolepermissions-rolepermissionstsx).
+
+---
+
+## 9. RolePermissions (`RolePermissions.tsx`)
+
+**1. Purpose**: Configures which capabilities each role (`employee`, `manager`, `hr`, `company_admin`) can access.
+
+**2. Who uses it**: HR, Company Admin
+
+**3. How to open it**: Sign in → click **Role Permissions** in the sidebar (`/role-permissions`).
+
+**4. What you see**: A 7-row capability matrix `<table>` with checkboxes for each role
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Locate the permission row and role column.</li>
+      <li>Check or uncheck the box to toggle that capability.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/RolePermissions.png" alt="Web Portal Role Permissions" />}
+/>
+
+**6. Rules**: Visible to `hr` and `company_admin`.
+
+**7. Next**: [EmployeesTeams](#6-employeesteams-employeesteamstsx).
+
+---
+
+## 10. LeavePolicies (`LeavePolicies.tsx`)
+
+**1. Purpose**: Lists company leave types, quotas, and carry-forward rules with enable/disable toggles.
+
+**2. Who uses it**: HR, Company Admin
+
+**3. How to open it**: Sign in → click **Leave Policies** in the sidebar (`/leave-policies`).
+
+**4. What you see**: `Table` of leave policies with **Enable** / **Disable** toggle buttons
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review each leave type&apos;s annual quota and carry-forward days.</li>
+      <li>Click <strong>Enable</strong> or <strong>Disable</strong> on a policy row to update its status.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/LeavePolicies.png" alt="Web Portal Leave Policies" />}
+/>
+
+**6. Rules**: Visible to `hr` and `company_admin`.
+
+**7. Next**: [Approvals](#5-approvals-approvalstsx).
+
+---
+
+## 11. WellnessGoals (`WellnessGoals.tsx`)
+
+**1. Purpose**: Lets HR/Admins configure company wellness goals and monitor team progress, and lets employees create personal goals and track daily, weekly, or monthly progress.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Wellness Goals** in the sidebar (`/wellness-goals`).
+
+**4. What you see**: Summary `StatCard`s (Active Goals, Completed This Period, Average Completion), Company/Personal `Tabs`, status filter, **Create Goal** button, goals `Table` with `ProgressBar` and actions (**Details**, **+ Progress**, **Team**, **Edit**, **Cancel**), plus Create/Edit, Progress, Details, Team Progress, and Cancel confirmation modals
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Click <strong>Create Goal</strong> (or <strong>Create Personal Goal</strong>) to configure title, description, metric, period (<code>daily</code>, <code>weekly</code>, <code>monthly</code>), target, unit, and dates.</li>
+      <li>Click <strong>+ Progress</strong> on an active goal to add incremental progress or set a total value.</li>
+      <li>Click <strong>Details</strong> to inspect remaining target and period bounds, or <strong>Team</strong> (HR/Admin) to monitor employee progress.</li>
+      <li>Use <strong>Edit</strong> or <strong>Cancel</strong> on authorized goals (company goals for HR/Admin; personal goals for the owner).</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/WellnessGoals.png" alt="Web Portal Wellness Goals" />}
+/>
+
+**6. Rules**: Visible to all 4 roles. Only `hr` and `company_admin` can create, edit, or cancel company goals and view team progress; employees can only modify their own personal goals. Progress cannot be negative.
+
+**7. Next**: [ChallengeManagement](#12-challengemanagement-challengemanagementtsx) • [Wellness Goals Flow](/docs/user-flows#4-wellness-goals-flow-web-configuration--mobile-tracking).
+
+---
+
+## 12. ChallengeManagement (`ChallengeManagement.tsx`)
+
+**1. Purpose**: Displays active and past wellness challenges and lets HR launch new team challenges.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin (launch restricted to HR/Admin)
+
+**3. How to open it**: Sign in → click **Challenges** in the sidebar (`/challenges`).
+
+**4. What you see**: **Launch Challenge** button, `Table` with `ProgressBar` and reward tier `Badge`s, and launch modal
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>View ongoing challenges and completion bars in the table.</li>
+      <li>Click <strong>Launch Challenge</strong>, set title, start/end dates, and reward tier, then submit.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/ChallengeManagement.png" alt="Web Portal Challenge Management" />}
+/>
+
+**6. Rules**: Title and valid date range are required when launching a challenge.
+
+**7. Next**: [Analytics](#13-analytics-analyticstsx).
+
+---
+
+## 13. Analytics (`Analytics.tsx`)
+
+**1. Purpose**: Visualizes **Measured** vs **Manual** wellness engagement, daily participation trends, and team results.
+
+**2. Who uses it**: Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Analytics** in the sidebar (`/analytics`).
+
+**4. What you see**: Recharts `BarChart` (Measured vs Manual Engagement), `LineChart` (Daily Participation Rate), and Team Results `Table` with `ProgressBar`s
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Hover over chart bars and line points to inspect daily/category metrics.</li>
+      <li>Scroll down to compare team completion rates in the table.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Analytics.png" alt="Web Portal Analytics" />}
+/>
+
+**6. Rules**: Visible to `manager`, `hr`, and `company_admin`.
+
+**7. Next**: [Reports](#15-reports-reportstsx).
+
+---
+
+## 14. AwardConfiguration (`AwardConfiguration.tsx`)
+
+**1. Purpose**: Configures Silver/Gold/Diamond award qualification rules, displays distribution history, and lets HR issue manual awards.
+
+**2. Who uses it**: HR, Company Admin
+
+**3. How to open it**: Sign in → click **Award Config** in the sidebar (`/awards`).
+
+**4. What you see**: **Issue Manual Award** button, **Qualification Rules** `Table` (**Active** / **Disabled** toggle), **Distribution History** `Table`, and manual award modal
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Toggle any qualification rule between <strong>Active</strong> and <strong>Disabled</strong>.</li>
+      <li>Click <strong>Issue Manual Award</strong>, enter employee/title/tier, and submit.</li>
+      <li>Inspect issued awards in <strong>Distribution History</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/AwardConfiguration.png" alt="Web Portal Award Configuration" />}
+/>
+
+**6. Rules**: Visible to `hr` and `company_admin`.
+
+**7. Next**: [Awards Flow](/docs/user-flows#5-awards--recognition-flow-web-configuration--mobile-awards).
+
+---
+
+## 15. Reports (`Reports.tsx`)
+
+**1. Purpose**: Generates and lists exportable Attendance, Leave, Wellness, and Awards reports.
+
+**2. Who uses it**: Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Reports** in the sidebar (`/reports`).
+
+**4. What you see**: 4 quick-generate buttons (**+ Attendance**, **+ Leave**, **+ Wellness**, **+ Awards**), category `Tabs`, and generated reports `Table`
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Click <strong>+ Attendance</strong>, <strong>+ Leave</strong>, <strong>+ Wellness</strong>, or <strong>+ Awards</strong> to generate a report.</li>
+      <li>Switch category tabs to filter the generated reports table.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Reports.png" alt="Web Portal Reports" />}
+/>
+
+**6. Rules**: Visible to `manager`, `hr`, and `company_admin`.
+
+**7. Next**: [Analytics](#13-analytics-analyticstsx).
+
+---
+
+## 16. Announcements (`Announcements.tsx`)
+
+**1. Purpose**: Displays company-wide and team announcements and lets HR/Admins publish new updates.
+
+**2. Who uses it**: Employee, Manager, HR, Company Admin
+
+**3. How to open it**: Sign in → click **Announcements** in the sidebar (`/announcements`).
+
+**4. What you see**: **New Announcement** button, list of announcement `Card`s, and publish modal (title, audience, body)
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Read existing company updates in the card list.</li>
+      <li>Click <strong>New Announcement</strong>, enter title, target audience, and message body, then publish.</li>
+    </ol>
+  }
+  media={<img src="/img/web-portal/Announcements.png" alt="Web Portal Announcements" />}
+/>
+
+**6. Rules**: Title and body are required when publishing.
+
+**7. Next**: [Dashboard](#2-dashboard-dashboardtsx).

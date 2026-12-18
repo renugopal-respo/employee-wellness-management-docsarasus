@@ -1,0 +1,257 @@
+---
+id: pages
+title: Admin Portal Pages
+sidebar_label: Pages
+---
+
+import { ScreenGuideLayout } from '@site/src/components/ScreenGuideLayout';
+
+# Super Admin Portal — Pages &amp; User Guides
+
+All **9 Super Admin pages** are documented below in the 7-section format, with screenshots stored in `design-docs/static/img/admin-portal/`.
+
+---
+
+## 1. Login (`Login.tsx`)
+
+**1. Purpose**: Authenticates platform-level Super Admins to manage tenants, plans, features, templates, and audit logs.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Open the Admin Portal URL (`/login`).
+
+**4. What you see**: Email `Input`, Password `Input`, **Sign In** button, and optional `Mock Mode` `Badge`
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Enter your Super Admin email and password.</li>
+      <li>Click <strong>Sign In</strong> to open <strong>Platform Overview</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/Login.png" alt="Admin Portal Login" />}
+/>
+
+**6. Rules**: Valid email and non-empty password are required. Only `isSuperAdmin: true` accounts can sign in.
+
+**7. Next**: [PlatformDashboard](#2-platformdashboard-platformdashboardtsx).
+
+---
+
+## 2. PlatformDashboard (`PlatformDashboard.tsx`)
+
+**1. Purpose**: Shows platform-wide company counts, active tenants, total employees, monthly growth chart, and recent companies.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in on **Login** (opens `/dashboard` by default) or click **Platform Overview** in the sidebar.
+
+**4. What you see**: 3 KPI `StatCard`s (**Total Companies**, **Active Companies**, **Total Employees**), Recharts `AreaChart`, and **Recent Companies** `Table`
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review platform KPIs and hover the <strong>AreaChart</strong> for monthly growth.</li>
+      <li>Use the sidebar to jump to <strong>Companies</strong>, <strong>Company Onboarding</strong>, or <strong>Audit Logs</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/PlatformDashboard.png" alt="Admin Portal Platform Dashboard" />}
+/>
+
+**6. Rules**: Super Admin only.
+
+**7. Next**: [CompanyList](#3-companylist-companylisttsx) • [Onboarding](#5-onboarding-onboardingtsx).
+
+---
+
+## 3. CompanyList (`CompanyList.tsx`)
+
+**1. Purpose**: Lists all onboarded companies with search, status filtering, quick Activate/Suspend actions, and onboarding shortcut.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Companies** in the sidebar (`/companies`).
+
+**4. What you see**: **Onboard Company** button, search input, status filter (`all`, `active`, `suspended`, `inactive`), and `Table` with **Details**, **Activate**, and **Suspend** buttons
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Search by company name/code or filter by status.</li>
+      <li>Click <strong>Details</strong> to open <strong>CompanyDetails</strong>.</li>
+      <li>Click <strong>Suspend</strong> or <strong>Activate</strong> to change tenant status immediately.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/CompanyList.png" alt="Admin Portal Company List" />}
+/>
+
+**6. Rules**: Super Admin only.
+
+**7. Next**: [CompanyDetails](#4-companydetails-companydetailstsx).
+
+---
+
+## 4. CompanyDetails (`CompanyDetails.tsx`)
+
+**1. Purpose**: Displays a single company's metadata, plan, status badge, and Activate/Suspend controls.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: **Companies** (`/companies`) → click **Details** on any row (`/companies/:id`).
+
+**4. What you see**: Company details `Card`, status `Badge`, **Activate** button, and **Suspend** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Inspect company code, industry, plan, and onboarding date.</li>
+      <li>Click <strong>Activate</strong> or <strong>Suspend</strong> to update the tenant status.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/CompanyDetails.png" alt="Admin Portal Company Details" />}
+/>
+
+**6. Rules**: **Activate** is disabled when `status === 'active'`; **Suspend** is disabled when `status === 'suspended'`.
+
+**7. Next**: [AuditLogs](#9-auditlogs-auditlogstsx).
+
+---
+
+## 5. Onboarding (`Onboarding.tsx`)
+
+**1. Purpose**: Registers a new company, provisions its isolated PostgreSQL schema, creates its initial `company_admin`, sets default policies, and generates an invite link.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Company Onboarding** in the sidebar (`/onboarding`).
+
+**4. What you see**: Form inputs for company name, code, industry, **Plan** `Select` (`Starter`, `Growth`, `Enterprise`), admin name/email, default annual leave days, default steps target, submit button, and invite link output box
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Fill in company details and choose a subscription <strong>Plan</strong>.</li>
+      <li>Enter initial admin name/email and default leave/steps targets.</li>
+      <li>Click submit to provision the tenant schema and copy the generated invite URL.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/Onboarding.png" alt="Admin Portal Onboarding" />}
+/>
+
+**6. Rules**: All required fields and a valid plan name must be provided. Backend rolls back the schema on error.
+
+**7. Next**: [CompanyList](#3-companylist-companylisttsx) • [Company Onboarding Flow](/docs/user-flows#6-company-onboarding-flow-super-admin-portal).
+
+---
+
+## 6. Plans (`Plans.tsx`)
+
+**1. Purpose**: Manages platform subscription plans (`Starter`, `Growth`, `Enterprise`), pricing, employee caps, and active/paused status.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Subscription Plans** in the sidebar (`/plans`).
+
+**4. What you see**: 3-column grid of plan `Card`s showing monthly price, max employees, included features, `Active`/`Paused` `Badge`, and **Pause Plan** / **Activate Plan** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Compare plan limits and active tenant counts.</li>
+      <li>Click <strong>Pause Plan</strong> or <strong>Activate Plan</strong> on any card to toggle availability.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/Plans.png" alt="Admin Portal Plans" />}
+/>
+
+**6. Rules**: Super Admin only.
+
+**7. Next**: [FeatureManagement](#7-featuremanagement-featuremanagementtsx).
+
+---
+
+## 7. FeatureManagement (`FeatureManagement.tsx`)
+
+**1. Purpose**: Enables or disables global platform feature flags across tenants.
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Feature Management** in the sidebar (`/features`).
+
+**4. What you see**: `Table` of feature flags with key, description, enabled company count, status `Badge`, and **Enable** / **Disable** button
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Locate the feature flag in the table.</li>
+      <li>Click <strong>Enable</strong> or <strong>Disable</strong> to toggle it globally.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/FeatureManagement.png" alt="Admin Portal Feature Management" />}
+/>
+
+**6. Rules**: Super Admin only.
+
+**7. Next**: [Templates](#8-templates-templatestsx).
+
+---
+
+## 8. Templates (`Templates.tsx`)
+
+**1. Purpose**: Manages global **Wellness Goal Templates** and **Award Templates** (`silver`, `gold`, `diamond`).
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Global Templates** in the sidebar (`/templates`).
+
+**4. What you see**: **New Award Template** button, 2-column grid with **Wellness Goal Templates** `Table` and **Award Templates** `Table`, and creation modal
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Review global wellness and award templates in the two tables.</li>
+      <li>Click <strong>New Award Template</strong>, enter Title, Tier (<code>silver</code>/<code>gold</code>/<code>diamond</code>), and Points Threshold, then click <strong>Create</strong>.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/Templates.png" alt="Admin Portal Templates" />}
+/>
+
+**6. Rules**: Title and positive points threshold are required when creating an award template.
+
+**7. Next**: [AuditLogs](#9-auditlogs-auditlogstsx).
+
+---
+
+## 9. AuditLogs (`AuditLogs.tsx`)
+
+**1. Purpose**: Provides a searchable, severity-filterable audit trail of all Super Admin actions (onboarding, company status changes, etc.).
+
+**2. Who uses it**: Super Admin
+
+**3. How to open it**: Sign in → click **Audit Logs** in the sidebar (`/audit-logs`).
+
+**4. What you see**: Search input, severity filter (`all`, `info`, `warning`, `critical`), and paginated `Table` with actor email, action, target, severity `Badge`, and timestamp
+
+**5. How to use it**:
+<ScreenGuideLayout
+  steps={
+    <ol>
+      <li>Search by actor or action in the search box.</li>
+      <li>Filter by severity (<code>info</code>, <code>warning</code>, <code>critical</code>).</li>
+      <li>Use <strong>Prev</strong> / <strong>Next</strong> to browse older log pages.</li>
+    </ol>
+  }
+  media={<img src="/img/admin-portal/AuditLogs.png" alt="Admin Portal Audit Logs" />}
+/>
+
+**6. Rules**: Read-only audit trail.
+
+**7. Next**: [PlatformDashboard](#2-platformdashboard-platformdashboardtsx).
